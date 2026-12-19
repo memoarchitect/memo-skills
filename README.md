@@ -76,6 +76,10 @@ its contents before using the same minimal prompt.
 Read the skill's `SKILL.md` before use. It states the required inputs, operating
 modes, output format, and safety limits for that skill.
 
+## Hand off a review in Architect
+
+Identify the system and the stable IDs of the viewpoints and views used in the review. In **Books**, open the intended system or subsystem and select those views in **Edit book**. Check the reader before sharing the book. A view can mention several systems, so its title or visible elements alone cannot establish membership.
+
 ## Contributing
 
 Add each new skill under `skills/<kebab-case-name>/`. Keep it self-contained,
