@@ -1,0 +1,12 @@
+{
+  "name": "memo-skills",
+  "description": "Skills for medical device models with MEMO.",
+  "owner": { "name": "MEMO Architect", "url": "https://github.com/memoarchitect" },
+  "plugins": [
+    {
+      "name": "memo",
+      "source": "./",
+      "description": "Build, complete, check and explain a medical device model in SysML v2 with MEMO, one modeling step at a time."
+    }
+  ]
+}
