@@ -1,0 +1,9 @@
+{
+  "name": "memo",
+  "description": "Build, complete, check and explain a medical device model in SysML v2 with MEMO, one modeling step at a time.",
+  "author": { "name": "MEMO Architect" },
+  "homepage": "https://github.com/memoarchitect/memo-skills",
+  "repository": "https://github.com/memoarchitect/memo-skills",
+  "license": "MIT",
+  "keywords": ["memo", "sysml", "mbse", "medical-device", "requirements", "risk"]
+}

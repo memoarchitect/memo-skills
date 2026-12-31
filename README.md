@@ -1,41 +1,65 @@
 # MEMO Skills
 
-Portable, Markdown-first AI skills for the medical-device development lifecycle.
-The collection will cover work from user needs and design inputs through risk,
-architecture, implementation, verification, validation, and lifecycle change.
-A repository can contain many skills; each immediate child of `skills/` is
-self-contained and independently installable.
+Skills that let an AI assistant guide you through a medical device model in [MEMO](https://github.com/memoarchitect/memo).
+The assistant asks about your device, writes the SysML v2, checks it, and tells you what is still open. You need to know
+your device, not SysML.
 
-## Available skills
+## Start with one prompt
+
+You need no plugin. Give this to an assistant that can read GitHub, and answer its questions:
+
+```text
+Guide me through a MEMO model of my medical device. Follow skills/memo-guide/SKILL.md, and the files it refers to, in the
+GitHub repository memoarchitect/memo-skills (branch main).
+```
+
+An assistant that also works in your project folder can write the files and run the check itself.
+
+## Install
+
+**Claude Code.** Type these two commands. The skills then start by themselves when you ask for something they cover.
+
+```text
+/plugin marketplace add memoarchitect/memo-skills
+/plugin install memo@memo-skills
+```
+
+To get later changes, run `claude plugin marketplace update memo-skills` and `claude plugin update memo@memo-skills` in a
+terminal.
+
+**Other assistants.** Copy the complete folder of a skill, with its `references/`, to where your assistant reads skills.
+If it has no skills, give it `SKILL.md` as an instruction file. The skills are Markdown only and need no particular tool.
+
+They work with the MEMO 2 packages as published. Nothing in your project has to change.
+
+## What you can ask
+
+| Say | The assistant |
+| --- | --- |
+| "Guide me through the model" | Follows one scenario through all layers first, then widens the model |
+| "What is missing?" | Goes through the steps and says which are done, which are open, and why |
+| "Let's do the hazards" | Works on that step alone |
+| "Bring this specification into the model" | Lists what is new or different, agrees the list with you, then adds it |
+| "Explain the model to a clinician" | Tells it as a story, without SysML |
+| "Make slides of it for management" | Makes one slide for each message, from what the model says |
+
+## Skills
 
 | Skill | Purpose |
 | --- | --- |
-| [`memo-requirements`](skills/memo-requirements/) | Create, review, and refine user needs plus system, software, and hardware requirements using EARS and SOPHIST; accepts SysML v2 and MEMO model context. |
-| [`memo-model-intake`](skills/memo-model-intake/) | Turn a codebase, documents, spreadsheets or another model into a reviewed plan for a MEMO model: new, update, unchanged or investigate, settled one structural question at a time. |
-| [`memo-method-step`](skills/memo-method-step/) | Work one step of the model's method from its own objective, criteria, kinds and rules; make or propose the changes and check them. |
-| [`memo-flow-walkthrough`](skills/memo-flow-walkthrough/) | Build or review a clinical, operational or functional flow one confirmed section at a time. |
+| [`memo-guide`](skills/memo-guide/) | Build, complete, check and explain a model. It has the questions, what to create and what to review for each of MEMO's 43 modeling steps, and an example of the SysML for them. |
+| [`memo-requirements`](skills/memo-requirements/) | Write, review and refine user needs and system, software and hardware requirements with EARS and SOPHIST. |
+| [`memo-flow-walkthrough`](skills/memo-flow-walkthrough/) | Build or review one clinical, operational or functional flow, a confirmed section at a time. |
 
-## Using a skill
+`memo-guide` replaces `memo-method-step` and `memo-model-intake`.
 
-Each skill is a folder whose entry point is always named `SKILL.md`:
+## What stays with you
 
-```text
-skills/
-  memo-requirements/
-    SKILL.md
-    references/
-```
+The assistant proposes. Risk estimates and their acceptability, software safety classes, limits and clinical claims are
+your decisions, and it leaves `TBD` where it has no answer. A model without findings is consistent. It does not show that
+the device is safe or complies with a standard.
 
-Add the complete skill folder through your assistant's skill, extension, or
-instruction mechanism. The portable contract is `SKILL.md` plus the files it
-references; no vendor-specific metadata or tool dependency is required. If an
-assistant uses another skill format, use `SKILL.md` as the governing instruction
-file and preserve its relative `references/` directory.
-
-Adding this repository as a project submodule only makes the source available;
-it does not automatically enable the skill in an assistant. Follow that
-assistant's installation or import process, then begin a new conversation if it
-does not refresh its skill list automatically.
+## Use memo-requirements
 
 EARS and SOPHIST are built into `memo-requirements`; do not repeat them in each
 request. The skill writes technical requirements in EARS form and uses SOPHIST
@@ -73,15 +97,19 @@ For example: `Use memo-requirements to refine: <requirements reference>`. If
 named invocation is not available, attach the complete skill folder or provide
 its contents before using the same minimal prompt.
 
-Read the skill's `SKILL.md` before use. It states the required inputs, operating
-modes, output format, and safety limits for that skill.
-
 ## Hand off a review in Architect
 
 Identify the system and the stable IDs of the viewpoints and views used in the review. In **Books**, open the intended system or subsystem and select those views in **Edit book**. Check the reader before sharing the book. A view can mention several systems, so its title or visible elements alone cannot establish membership.
 
 ## Contributing
 
-Add each new skill under `skills/<kebab-case-name>/`. Keep it self-contained,
-avoid platform-only dependencies unless explicitly documented, and validate its
-frontmatter before publishing.
+Add a skill as `skills/<kebab-case-name>/SKILL.md`, with longer material in its `references/`. Keep it self-contained.
+
+What a step is for and when it is done is declared in the MEMO packages. Do not repeat it here. When MEMO adds or renames
+a step, update `skills/memo-guide/references/steps.md`. The blocks in `patterns.md` are together one valid model: after a
+change, put them in a project and run `memo validate`.
+
+## Credit
+
+The idea of giving an assistant questions, creation steps and a review for each modeling step, started by one prompt, comes
+from [SYSMOD](https://github.com/MBSE4U/sysmod-sysmlv2) by Tim Weilkiens. The content here is written for MEMO.

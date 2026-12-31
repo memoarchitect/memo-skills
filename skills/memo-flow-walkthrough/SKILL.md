@@ -6,7 +6,8 @@ description: Build or review a flow in a MEMO model one section at a time with t
 # Flow walkthrough
 
 Walk a flow with the user section by section, so each part is confirmed before the next is built.
-The user leads; this skill structures, checks against the model, and records.
+The user leads; this skill structures, checks against the model, and records. For anything other than
+one flow, use `memo-guide`.
 
 ## Tools
 
@@ -18,10 +19,18 @@ server, read the `.sysml` source and the ontology the project imports.
 
 ## 1. Fix the flow
 
-Agree with the user: the flow's name and level (a clinical workflow, an operational use case, a
-functional chain), its system, its trigger, and its end. Find any existing flow of the same purpose
-first; extend it rather than start another. At the operational level a workflow has no entry or exit
-condition: say so if the user asks for one.
+Agree with the user on the flow's level, its name, its system, its trigger and its end:
+
+| Level | Flow | Section | Step |
+| --- | --- | --- | --- |
+| Clinical (needs the clinical add-on) | `ClinicalWorkflow` | `ClinicalScenario` | `ClinicalStep` |
+| Operational | `OperationalWorkflow` | `OperativeScenario` | `OperativeAction` |
+| Functional | `FunctionalFlow` | `FunctionalScenario` | `FunctionalStep` |
+
+Do not skip a level. A clinical flow names no device behavior, an operational flow shows the device as
+a whole, and only a functional flow looks inside it. A workflow states what must be true before it
+starts (`preCondition`) and when it is over (`postCondition`). Find any existing flow of the same
+purpose first; extend it rather than start another.
 
 ## 2. Split it into sections
 
